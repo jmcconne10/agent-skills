@@ -1,0 +1,13 @@
+{
+  "name": "agent-skills",
+  "owner": {
+    "name": "Joe McConnell"
+  },
+  "plugins": [
+    {
+      "name": "milestones",
+      "source": "./",
+      "description": "Build a project one milestone per session: milestone-start rebuilds context from the repo, milestone-wrap writes everything down before the session ends."
+    }
+  ]
+}

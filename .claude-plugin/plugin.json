@@ -1,0 +1,9 @@
+{
+  "name": "milestones",
+  "version": "0.1.0",
+  "description": "Build a project one milestone per session: milestone-start rebuilds context from the repo, milestone-wrap writes everything down before the session ends.",
+  "author": {
+    "name": "Joe McConnell"
+  },
+  "license": "MIT"
+}

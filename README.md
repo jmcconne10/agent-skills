@@ -50,7 +50,7 @@ This links each skill into `~/.claude/skills/` and `~/.gemini/config/skills/`.
 
 ```
 /plugin marketplace add jmcconne10/agent-skills
-/plugin install milestones@agent-skills
+/plugin install milestones@jmcconne10-skills
 ```
 
 Plugin skills are namespaced: `/milestones:milestone-start`.

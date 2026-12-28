@@ -6,8 +6,21 @@
   "plugins": [
     {
       "name": "milestones",
+      "version": "0.1.1",
       "source": "./",
-      "description": "Build a project one milestone per session: milestone-start rebuilds context from the repo, milestone-wrap writes everything down before the session ends."
+      "strict": false,
+      "skills": ["./skills/milestone-start", "./skills/milestone-wrap"],
+      "description": "Build a project one milestone per session: milestone-start rebuilds context from the repo, milestone-wrap writes everything down before the session ends.",
+      "license": "MIT"
+    },
+    {
+      "name": "plan-and-test",
+      "version": "0.1.0",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/grill-with-docs", "./skills/tdd"],
+      "description": "Challenge a plan before building it (grill-with-docs), then build it test-first (tdd). Adapted from mattpocock/skills.",
+      "license": "MIT"
     }
   ]
 }

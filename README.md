@@ -3,6 +3,13 @@
 Skills I use with **Claude Code** and **Google Antigravity**. Both tools read the same format (a folder
 with a `SKILL.md`), so one copy serves both.
 
+| Skill | What it does |
+|---|---|
+| [milestone-start](skills/milestone-start/SKILL.md) | Starts or resumes the next milestone from what's in the repo |
+| [milestone-wrap](skills/milestone-wrap/SKILL.md) | Closes a milestone and writes the handoff |
+| [grill-with-docs](skills/grill-with-docs/SKILL.md) | Interviews you about a plan, one question at a time, and records the decisions |
+| [tdd](skills/tdd/SKILL.md) | Builds test-first, showing you each failing test before the code |
+
 ## milestone-start and milestone-wrap
 
 AI coding sessions forget everything when they end. These two skills make the repo the memory instead,
@@ -35,6 +42,22 @@ milestone-start ─▶ plan written, you approve ─▶ agent works through the 
 The habit matters more than the files: keep milestones small, approve the plan before code, and always
 wrap before you close a session.
 
+## grill-with-docs and tdd
+
+Generic versions of two of [Matt Pocock's skills](https://github.com/mattpocock/skills), adapted to work in any
+project. They read project details from your instructions file, or from notes it points to:
+
+```md
+## Testing notes (for the tdd skill)
+- Run everything: `npm test`. One file: `npm test -- path/to/file`.
+- Agreed seams: `utils/` functions, custom hooks. Checked by hand: gestures, animation.
+
+## Grilling notes (for the grill-with-docs skill)
+- Always probe: phone vs. tablet layout, saved data from older versions, undo.
+```
+
+If the notes get long, put them in a file such as `docs/testing.md` and name it in the instructions file.
+
 ## Install
 
 **Both tools, all projects** (links the skills, so `git pull` updates them):
@@ -50,28 +73,29 @@ This links each skill into `~/.claude/skills/` and `~/.gemini/config/skills/`.
 
 ```
 /plugin marketplace add jmcconne10/agent-skills
-/plugin install milestones@jmcconne10-skills
+/plugin install milestones@jmcconne10-skills       # milestone-start, milestone-wrap
+/plugin install plan-and-test@jmcconne10-skills    # grill-with-docs, tdd
 ```
 
 Plugin skills are namespaced: `/milestones:milestone-start`.
 
-**One project only:** copy `skills/milestone-start` and `skills/milestone-wrap` into `.claude/skills/`
-(Claude Code) or `.agents/skills/` (Antigravity).
+**One project only:** copy the skill folders you want from `skills/` into `.claude/skills/` (Claude Code) or `.agents/skills/` (Antigravity).
 
 ### Using them
 
-In either tool, type `/milestone-start` or `/milestone-wrap`, or ask in plain words ("what's next?",
-"wrap up this milestone"). Start a new session after installing so the skills are picked up.
+In either tool, type the skill's name (`/milestone-start`, `/tdd`), or ask in plain words ("what's next?",
+"grill me on this plan"). Start a new session after installing so the skills are picked up.
 
 If a project has its own skill with the same name, Claude Code uses the global one. Put project-specific
 paths and rules in that project's instructions file instead of a customized copy of the skill.
 
 ## Real-world example
 
-These began as project-specific skills in [Tether](https://github.com/jmcconne10/tether), a macOS app
+The milestone skills began as project-specific skills in [Tether](https://github.com/jmcconne10/tether), a macOS app
 built over ten milestones this way. Its [plans](https://github.com/jmcconne10/tether/tree/main/.claude/plans)
 show real plans, progress logs and handoffs.
 
-## License
+## License and credits
 
-MIT
+MIT. `grill-with-docs` and `tdd` are adapted from [mattpocock/skills](https://github.com/mattpocock/skills)
+(MIT, © 2026 Matt Pocock); each folder includes his license. If you copy one, keep its `LICENSE` file.

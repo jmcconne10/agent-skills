@@ -10,11 +10,14 @@ in this skill's folder (the one holding this file) and runs on the user's comput
 
 ## Before the first box
 
-1. **Packages:** if there's no `node_modules` here, run `npm ci` in this folder. It needs Node.js 20 or newer and downloads about 26 MB.
-2. **Preferences:** read `preferences.local.md` here if it exists. It has the user's printer, the gap that fits it and where to save
+1. **Node.js:** run `node --version`. It must be 20 or newer. If it's missing or older, tell the user why it's needed and point them to
+   the LTS installer at https://nodejs.org, which includes `npm`. Ask before installing or upgrading it yourself, as other projects on
+   their computer may rely on the version they have. They may need to restart this app or terminal before it's found.
+2. **Packages:** if there's no `node_modules` here, run `npm ci` in this folder. It downloads about 26 MB.
+3. **Preferences:** read `preferences.local.md` here if it exists. It has the user's printer, the gap that fits it and where to save
    files, and it wins over the defaults below. If it doesn't exist, ask for what you need as you go, and write it once a print has
    fitted. Git ignores it, so personal details stay on this computer.
-3. **A printer that hasn't been tried** needs a fit test before a full box, as a box takes hours and the gap varies between printers:
+4. **A printer that hasn't been tried** needs a fit test before a full box, as a box takes hours and the gap varies between printers:
    build one with `--fit-test`, have the user print and try it, then adjust as in "If a print doesn't fit".
 
 ## 1. Settle the design

@@ -65,7 +65,10 @@ Describe a box ("a small one for a ring, fairly easy, with a pirate riddle") and
 tube and lid, checks on the computer that the lid opens and no move can be skipped, and gives you STL files, a riddle and the steps to
 open it.
 
-Everything runs on your computer. It needs Node.js 20 or newer, and downloads its packages the first time (`npm ci`, about 26 MB).
+Everything runs on your computer, and it needs **Node.js 20 or newer**. Run `node --version` to see if you have it. If not, install the
+LTS version from [nodejs.org](https://nodejs.org), which includes `npm`, then open a new terminal. The skill downloads its other
+packages the first time you use it (`npm ci`, about 26 MB).
+
 [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) on a Mac is optional, for print time estimates. The default gap was found on an
 Ender-3 V3 SE in PLA, so on another printer start with the small fit test it offers.
 

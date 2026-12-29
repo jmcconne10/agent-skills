@@ -9,7 +9,7 @@ with a `SKILL.md`), so one copy serves both.
 | [milestone-wrap](skills/milestone-wrap/SKILL.md) | Closes a milestone and writes the handoff |
 | [grill-with-docs](skills/grill-with-docs/SKILL.md) | Interviews you about a plan, one question at a time, and records the decisions |
 | [tdd](skills/tdd/SKILL.md) | Builds test-first, showing you each failing test before the code |
-| [puzzle-box](skills/puzzle-box/SKILL.md) | Designs 3D-printed puzzle boxes that open with a secret sequence of moves (needs a toolkit that isn't published yet) |
+| [puzzle-box](skills/puzzle-box/SKILL.md) | Designs 3D-printed puzzle boxes that open with a secret sequence of moves |
 
 ## milestone-start and milestone-wrap
 
@@ -65,8 +65,9 @@ Describe a box ("a small one for a ring, fairly easy, with a pirate riddle") and
 tube and lid, checks on the computer that the lid opens and no move can be skipped, and gives you STL files, a riddle and the steps to
 open it.
 
-It runs on a separate FeatureScript toolkit, expected at `~/Code/onshape`, which **isn't published yet**. Without it the skill can't
-build anything, so it isn't in the Claude Code plugins below.
+Everything runs on your computer. It needs Node.js 20 or newer, and downloads its packages the first time (`npm ci`, about 26 MB).
+[OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) on a Mac is optional, for print time estimates. The default gap was found on an
+Ender-3 V3 SE in PLA, so on another printer start with the small fit test it offers.
 
 ## Install
 
@@ -85,6 +86,7 @@ This links each skill into `~/.claude/skills/` and `~/.gemini/config/skills/`.
 /plugin marketplace add jmcconne10/agent-skills
 /plugin install milestones@jmcconne10-skills       # milestone-start, milestone-wrap
 /plugin install plan-and-test@jmcconne10-skills    # grill-with-docs, tdd
+/plugin install puzzle-box@jmcconne10-skills       # puzzle-box
 ```
 
 Plugin skills are namespaced: `/milestones:milestone-start`.
@@ -109,3 +111,5 @@ show real plans, progress logs and handoffs.
 
 MIT. `grill-with-docs` and `tdd` are adapted from [mattpocock/skills](https://github.com/mattpocock/skills)
 (MIT, © 2026 Matt Pocock); each folder includes his license. If you copy one, keep its `LICENSE` file.
+`puzzle-box` includes code from FRCDesignApp and Onshape's standard library (both MIT) and downloads an AGPL-3.0 package; see its
+[toolkit notes](skills/puzzle-box/toolkit/README.md).

@@ -5,12 +5,17 @@ description: Designs 3D-printable maze puzzle boxes (a tube and a lid that only 
 
 # Puzzle box
 
-A pin inside the lid follows a groove cut into the tube. One command in the toolkit project builds a box, checks it and saves the files.
+A pin inside the lid follows a groove cut into the tube. One command builds a box, checks it and saves the files. Everything needed is
+in this skill's folder (the one holding this file) and runs on the user's computer, without Onshape.
 
-**The toolkit** is a separate project, expected at `~/Code/onshape`. If `scripts/make-puzzle-box.ts` isn't there, ask where it is; without
-it this skill can't build or check a box, so say so rather than improvising. Its `CLAUDE.md` holds the user's own details: their printer,
-the gap that fits it, and where to save files. Read its Printing section first; it wins over the defaults here. Everything runs on the
-user's computer. Don't use Onshape tools for this, as they spend a limited yearly allowance.
+## Before the first box
+
+1. **Packages:** if there's no `node_modules` here, run `npm ci` in this folder. It needs Node.js 20 or newer and downloads about 26 MB.
+2. **Preferences:** read `preferences.local.md` here if it exists. It has the user's printer, the gap that fits it and where to save
+   files, and it wins over the defaults below. If it doesn't exist, ask for what you need as you go, and write it once a print has
+   fitted. Git ignores it, so personal details stay on this computer.
+3. **A printer that hasn't been tried** needs a fit test before a full box, as a box takes hours and the gap varies between printers:
+   build one with `--fit-test`, have the user print and try it, then adjust as in "If a print doesn't fit".
 
 ## 1. Settle the design
 
@@ -44,21 +49,21 @@ Put them where the wrong way is tempting, such as a pull where the answer is a p
 ## 2. Build and check
 
 ```sh
-cd ~/Code/onshape && npx tsx scripts/make-puzzle-box.ts --name fox --to "FOLDER" \
+cd "THIS SKILL'S FOLDER" && npx tsx scripts/make-puzzle-box.ts --name fox --to "FOLDER" \
   --moves "left 60, pull 20, right 120, push 10, right 60, pull" --dead-ends "after 2 left 40, after 3 pull 15"
 ```
 
-Options: `--diameter`, `--height`, `--gap`, `--fit-test` (a short box for checking the gap), `--replace`. It takes about 15 seconds.
-Deliver to the folder named in the toolkit's `CLAUDE.md`, or else the one the user is working in. Don't pass `--replace` unless they agree to overwrite that box.
+Options: `--diameter`, `--height`, `--gap`, `--fit-test` (a short box for checking the gap), `--replace`. It takes about 10 seconds.
+`FOLDER` is a full path: the one in the preferences, or else the folder the user is working in. Don't pass `--replace` unless they agree to overwrite that box.
 
 It slides the lid along the path, tries every position the lid can reach to look for shortcuts, checks the files are watertight, and
-test-slices them. It delivers nothing if a check fails.
+test-slices them if OrcaSlicer is installed. It saves two STL files and a picture, or nothing if a check fails.
 
 - **"cross or nearly touch":** change a distance or direction as described above, and rerun.
 - **"couldn't be modeled exactly":** the moves are fine but the modeler choked. Change one twist by 5° or one pull by 1 mm.
 - **"CAN BE SKIPPED" or "NOT BLOCKED":** a real flaw. Change the design; never deliver it by going around the check.
 
-Look at the picture it names before handing over.
+Look at the picture before handing over.
 
 ## 3. Write the riddle
 
@@ -76,9 +81,10 @@ Then solve your own riddle from the words alone and compare it with the moves. A
 Send the picture, link both STL files, and give:
 
 - **Opening and closing steps,** copied from the command's output. Reversing them by hand is easy to get wrong.
-- **Print time and filament** from the test slice.
+- **Print time and filament** from the test slice. They're estimates; the slicer's own figures are the ones to trust.
 - **Print settings:** OrcaSlicer, 0.4 mm nozzle, PLA, the **Puzzle Box 0.20mm** preset (made for the Ender-3 V3 SE), supports off, parts left the way up they come in.
-  Supports would fill the lid around the pin and could snap it. The preset is `scripts/orca/Puzzle Box 0.20mm.json` if it needs importing.
+  Supports would fill the lid around the pin and could snap it. If it needs importing, it's `orcaslicer/Puzzle Box 0.20mm.json`: File → Import → Import Configs. For other printers or slicers, give the settings
+  instead: 0.2 mm layers, 3 walls, 10% infill, no supports, outer walls at 60 mm/s.
 - **Before hiding anything:** practice opening and closing it, and pencil a mark on the lid and base while closed, since nothing shows
   where the pin is.
 
@@ -89,9 +95,11 @@ Give STL files, not STEP. Say exactly where to click if the user is new to slici
 
 The tube's groove and wall don't depend on the gap, so keep the printed tube and reprint only the lid with a new `--gap`, in 0.1 or
 0.2 mm steps (1.0 is the most). First have them clear strings and brim, and check X-Y compensation is 0. A new printer, filament or
-speed needs a `--fit-test` first. When a new gap works, record it in the toolkit's `CLAUDE.md` and update the defaults in the script and `puzzleBox.fs`.
+speed needs a `--fit-test` first. When a new gap works, record it in `preferences.local.md`.
 
 ## Changing the design itself
 
-Clicks, engraving and other new features mean editing `featurescripts/puzzleBox/puzzleBox.fs`. Read `~/Code/onshape/CLAUDE.md` first,
-and extend `scripts/check-slide.ts` when a change affects how the lid moves. Clicks need their own fit test.
+The box is a FeatureScript feature, `design/puzzleBox.fs`. New features such as clicks or engraving mean editing it, then running
+`npm test` and rebuilding a few different boxes. Extend `scripts/check-slide.ts` when a change affects how the lid moves. Clicks need
+their own fit test. `box` is a reserved word, and the modeler can't do lofts, sweeps, shells or helixes. The same file can be pasted
+into an Onshape Feature Studio, though it hasn't been tried there yet.

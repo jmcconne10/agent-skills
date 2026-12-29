@@ -21,6 +21,15 @@
       "skills": ["./skills/grill-with-docs", "./skills/tdd"],
       "description": "Challenge a plan before building it (grill-with-docs), then build it test-first (tdd). Adapted from mattpocock/skills.",
       "license": "MIT"
+    },
+    {
+      "name": "puzzle-box",
+      "version": "0.1.0",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/puzzle-box"],
+      "description": "Design 3D-printable puzzle boxes that open with a secret sequence of moves, with checked STL files and a riddle.",
+      "license": "MIT"
     }
   ]
 }

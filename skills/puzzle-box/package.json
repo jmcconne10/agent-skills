@@ -1,0 +1,8 @@
+{
+    "name": "puzzle-box-skill",
+    "private": true,
+    "type": "module",
+    "engines": { "node": ">=20" },
+    "scripts": { "test": "tsx tests/run.ts" },
+    "dependencies": { "brepkit-wasm": "4.12.12", "fflate": "0.8.3", "tsx": "4.23.15" }
+}

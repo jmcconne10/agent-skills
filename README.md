@@ -9,6 +9,7 @@ with a `SKILL.md`), so one copy serves both.
 | [milestone-wrap](skills/milestone-wrap/SKILL.md) | Closes a milestone and writes the handoff |
 | [grill-with-docs](skills/grill-with-docs/SKILL.md) | Interviews you about a plan, one question at a time, and records the decisions |
 | [tdd](skills/tdd/SKILL.md) | Builds test-first, showing you each failing test before the code |
+| [puzzle-box](skills/puzzle-box/SKILL.md) | Designs 3D-printed puzzle boxes that open with a secret sequence of moves (needs a toolkit that isn't published yet) |
 
 ## milestone-start and milestone-wrap
 
@@ -57,6 +58,15 @@ project. They read project details from your instructions file, or from notes it
 ```
 
 If the notes get long, put them in a file such as `docs/testing.md` and name it in the instructions file.
+
+## puzzle-box
+
+Describe a box ("a small one for a ring, fairly easy, with a pirate riddle") and it picks the size, moves and dead ends, builds the
+tube and lid, checks on the computer that the lid opens and no move can be skipped, and gives you STL files, a riddle and the steps to
+open it.
+
+It runs on a separate FeatureScript toolkit, expected at `~/Code/onshape`, which **isn't published yet**. Without it the skill can't
+build anything, so it isn't in the Claude Code plugins below.
 
 ## Install
 

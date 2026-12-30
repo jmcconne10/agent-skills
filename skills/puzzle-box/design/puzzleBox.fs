@@ -27,7 +27,8 @@ export const INSIDE_HEIGHT_BOUNDS =
 
 export const GAP_BOUNDS =
 {
-    (meter) : [0.00005, 0.0007, 0.001],
+    // The most is 0.9 mm, plus a hair so that rounding doesn't refuse 0.9 itself.
+    (meter) : [0.00005, 0.0007, 0.000901],
     (centimeter) : 0.07,
     (millimeter) : 0.7,
     (inch) : 0.0276

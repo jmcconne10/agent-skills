@@ -69,6 +69,9 @@ Everything runs on your computer, and it needs **Node.js 20 or newer**. Run `nod
 LTS version from [nodejs.org](https://nodejs.org), which includes `npm`, then open a new terminal. The skill downloads its other
 packages the first time you use it (`npm ci`, about 26 MB).
 
+Once a print fits, the skill saves your printer, gap and save folder in `~/.puzzle-box/preferences.md`, outside the skill's folder so
+updates don't touch it. Edit that file to change them, or delete it to start over.
+
 [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) on a Mac is optional, for print time estimates. The default gap was found on an
 Ender-3 V3 SE in PLA, so on another printer start with the small fit test it offers.
 

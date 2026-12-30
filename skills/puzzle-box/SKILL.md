@@ -14,9 +14,10 @@ in this skill's folder (the one holding this file) and runs on the user's comput
    the LTS installer at https://nodejs.org, which includes `npm`. Ask before installing or upgrading it yourself, as other projects on
    their computer may rely on the version they have. They may need to restart this app or terminal before it's found.
 2. **Packages:** if there's no `node_modules` here, run `npm ci` in this folder. It downloads about 26 MB.
-3. **Preferences:** read `preferences.local.md` here if it exists. It has the user's printer, the gap that fits it and where to save
-   files, and it wins over the defaults below. If it doesn't exist, ask for what you need as you go, and write it once a print has
-   fitted. Git ignores it, so personal details stay on this computer.
+3. **Preferences:** read `~/.puzzle-box/preferences.md` if it exists. It has the user's printer, the gap that fits it and where to save
+   files, and it wins over the defaults below. If it doesn't exist but this folder has a `preferences.local.md` (the old place), copy that
+   there first and use the copy. If there's neither, ask for what you need as you go, and write it once a print has fitted, creating the
+   folder if needed. Never save preferences in this skill's folder, as updating the skill can delete them.
 4. **A printer that hasn't been tried** needs a fit test before a full box, as a box takes hours and the gap varies between printers:
    build one with `--fit-test`, have the user print and try it, then adjust as in "If a print doesn't fit".
 
@@ -97,8 +98,8 @@ Give STL files, not STEP. Say exactly where to click if the user is new to slici
 ## If a print doesn't fit
 
 The tube's groove and wall don't depend on the gap, so keep the printed tube and reprint only the lid with a new `--gap`, in 0.1 or
-0.2 mm steps (1.0 is the most). First have them clear strings and brim, and check X-Y compensation is 0. A new printer, filament or
-speed needs a `--fit-test` first. When a new gap works, record it in `preferences.local.md`.
+0.2 mm steps (0.9 is the most, as beyond that the pin loses its grip). First have them clear strings and brim, and check X-Y compensation is 0. A new printer, filament or
+speed needs a `--fit-test` first. When a new gap works, record it in `~/.puzzle-box/preferences.md`.
 
 ## Changing the design itself
 

@@ -30,7 +30,7 @@ if (!o.to || !existsSync(o.to)) stop("--to must be a folder that exists");
 if (!o["fit-test"] && !o.moves) stop("--moves is missing");
 const fitTest = o["fit-test"];
 const [moves, deadEnds] = fitTest ? ["left 45, pull", ""] : [o.moves, o["dead-ends"]];
-const box = { fitTest, moves, deadEnds, diameter: number("diameter", 15, 200), height: number("height", 15, 300), gap: number("gap", 0.05, 1) };
+const box = { fitTest, moves, deadEnds, diameter: number("diameter", 15, 200), height: number("height", 15, 300), gap: number("gap", 0.05, 0.9) };
 const folder = resolve(o.to);
 const base = `puzzle-box-${o.name}`;
 const files = [`${base}-tube.stl`, `${base}-lid.stl`, `${base}.png`];
